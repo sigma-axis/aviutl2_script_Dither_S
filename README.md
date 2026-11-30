@@ -419,22 +419,22 @@ However, usage documentation for this script in languages other than Japanese is
 
 | パターン | サンプル |
 |:---:|:---:|
-| `Flat` | ![ディザリングなし](https://github.com/user-attachments/assets/6ca13b21-b652-4e06-9701-dec46a7fc33a) |
-| `Checker` | ![Checker でのディザリング](https://github.com/user-attachments/assets/51ae3815-f4f0-4f88-ac7f-9139c991606d) |
-| `Bayer 2x2` | ![Bayer 2x2 でのディザリング](https://github.com/user-attachments/assets/90105ade-c77a-4017-8011-4879c9f52be6) |
-| `Bayer 4x4` | ![Bayer 4x4 でのディザリング](https://github.com/user-attachments/assets/ab653d91-fa7e-4fe8-8daf-4fbe7867ed3a) |
-| `Bayer 256x256` | ![Bayer 256x256 でのディザリング](https://github.com/user-attachments/assets/ea018a2e-1d1a-404a-a779-55769243a867) |
-| `IGN` | ![Interleaved Gradient Noise でのディザリング](https://github.com/user-attachments/assets/e04bd74f-719e-4bfa-b1e6-870116ee8e1e) |
-| `White Noise` | ![White Noise でのディザリング](https://github.com/user-attachments/assets/3a588a5c-e36b-4749-b837-ff78d950648f) |
-| `Perlin Noise` | ![Perlin Noise でのディザリング](https://github.com/user-attachments/assets/5893e0c7-1a6e-4486-aaeb-ef90a459dbdd) |
-| `Halftone` | ![Halftone でのディザリング](https://github.com/user-attachments/assets/31468a32-bddb-41b9-83fb-fa0b5b4263e8) |
-| `Halftone Honeycomb` | ![Halftone Honeycomb でのディザリング](https://github.com/user-attachments/assets/e2c475d4-2b2b-4923-bb83-2b2136a90dcb) |
-| `Halftone Square` | ![Halftone Square でのディザリング](https://github.com/user-attachments/assets/19fe9190-e54f-4039-9e93-c6d07dea63b1) |
-| `Halftone Triangle` | ![Halftone Triangle でのディザリング]() |
-| `Stripe` | ![Stripe でのディザリング](https://github.com/user-attachments/assets/f6bebb0c-d0d1-43e8-b4f1-43748c26589e) |
-| `Mesh` | ![Mesh でのディザリング]() |
-| `Mesh Triangle` | ![Mesh Triangle でのディザリング]() |
-| `Mesh Hexagon` | ![Mesh Hexagon でのディザリング]() |
+| `Flat` | ![ディザリングなし](https://github.com/user-attachments/assets/7cca48cf-f36c-4bc2-abaa-1eca9f13e608) |
+| `Checker` | ![Checker でのディザリング](https://github.com/user-attachments/assets/ed9cfe01-b135-4f51-ac8b-773cf0f1d90b) |
+| `Bayer 2x2` | ![Bayer 2x2 でのディザリング](https://github.com/user-attachments/assets/401dad56-e53b-455c-ba42-699c197fe8a6) |
+| `Bayer 4x4` | ![Bayer 4x4 でのディザリング](https://github.com/user-attachments/assets/9fe8651c-3417-4321-bc69-bf814a41d497) |
+| `Bayer 256x256` | ![Bayer 256x256 でのディザリング](https://github.com/user-attachments/assets/ceb38b19-9619-4788-a06a-4247b86b25c4) |
+| `IGN` | ![Interleaved Gradient Noise でのディザリング](https://github.com/user-attachments/assets/e9b0aad6-391d-4dd7-8eb5-8d658e333dbc) |
+| `White Noise` | ![White Noise でのディザリング](https://github.com/user-attachments/assets/b3ef4ca9-8a90-49bc-9cf7-cc070334f692) |
+| `Perlin Noise` | ![Perlin Noise でのディザリング](https://github.com/user-attachments/assets/2070bbe6-0d82-4122-a076-fd585caeb03e) |
+| `Halftone` | ![Halftone でのディザリング](https://github.com/user-attachments/assets/02151027-5c90-406c-91f7-97999351354f) |
+| `Halftone Honeycomb` | ![Halftone Honeycomb でのディザリング](https://github.com/user-attachments/assets/5e5933d1-cc97-45ea-8b96-263b3e20c118) |
+| `Halftone Square` | ![Halftone Square でのディザリング](https://github.com/user-attachments/assets/fa3a0260-fd63-4f53-9102-a720f9e0e924) |
+| `Halftone Triangle` | ![Halftone Triangle でのディザリング](https://github.com/user-attachments/assets/38f39ebb-74fd-4247-b1b1-52625e2974e9) |
+| `Stripe` | ![Stripe でのディザリング](https://github.com/user-attachments/assets/ee3851e5-98e9-4eec-b5cc-8a29b1477f62) |
+| `Mesh` | ![Mesh でのディザリング](https://github.com/user-attachments/assets/6d44a573-3734-4970-9e7f-f22f8f4d4574) |
+| `Mesh Triangle` | ![Mesh Triangle でのディザリング](https://github.com/user-attachments/assets/2931ca18-7f2b-4163-903e-77996369e893) |
+| `Mesh Hexagon` | ![Mesh Hexagon でのディザリング](https://github.com/user-attachments/assets/91837b1e-70e2-4b0a-8a5e-f77cf4fac990) |
 
 - `Flat` はディザリングをせず，パターンなしでの通常の2値化適用です．
 
