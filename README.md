@@ -741,14 +741,12 @@ However, usage documentation for this script in languages other than Japanese is
   "線形補間", "エルミート補間"
   ```
 
-##  次の改版予定
+##  改版履歴
 
-- **v1.10** (2026-??-??)
+- **v1.10** (2026-11-30)
 
   - ディザリングのパターンに `Halftone Triangle`, `Mesh`, `Mesh Triangle`, `Mesh Hexagon` を追加．
   - ディザリングのパターンを白黒反転させる設定項目「反転」を追加．
-
-##  改版履歴
 
 - **v1.00** (2026-11-26)
 
