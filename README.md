@@ -484,6 +484,16 @@ However, usage documentation for this script in languages other than Japanese is
 
 テーブルを指定するテキストボックスには，冒頭末尾の波括弧 (`{}`) を省略して記述してください．
 
+- 各種フィルタ効果のディザリングパターンのフィールドには，次の文字列が指定できます:
+
+  ```lua
+  "Flat",
+  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
+  "IGN", "White Noise", "Perlin Noise",
+  "Halftone", "Halftone Honeycomb", "Halftone Square",
+  "Stripe"
+  ```
+
 ### ディザ減色σ の `PI`
 
 ```lua
@@ -522,16 +532,6 @@ However, usage documentation for this script in languages other than Japanese is
   "RGB", "RGB Linear", "CMY", "CMY Linear",
   ```
 
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
-
 [:arrow_right: スクリプトの説明はこちら．](#ディザ減色σ)
 
 ### 透明度ディザσ の `PI`
@@ -547,16 +547,6 @@ However, usage documentation for this script in languages other than Japanese is
   dither_seed = num, -- number 型で "ノイズシード" の項目を上書き，または nil.
 }
 ```
-
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
 
 [:arrow_right: スクリプトの説明はこちら．](#透明度ディザσ)
 
@@ -593,16 +583,6 @@ However, usage documentation for this script in languages other than Japanese is
   - 「中間色」の個数も，指定の配列の長さで上書きされます．
   - 配列の終わりではない空欄を指定する場合は `nil` ではなく空のテーブル `{}` を記述すること．
 
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
-
 [:arrow_right: スクリプトの説明はこちら．](#ディザポリトーンσ)
 
 ### ディザマスクσ の `PI`
@@ -618,16 +598,6 @@ However, usage documentation for this script in languages other than Japanese is
   dither_seed = num, -- number 型で "ノイズシード" の項目を上書き，または nil.
 }
 ```
-
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
 
 [:arrow_right: スクリプトの説明はこちら．](#ディザマスクσ)
 
@@ -664,16 +634,6 @@ However, usage documentation for this script in languages other than Japanese is
   "回転中心", "左上", "上", "右上", "左", "中央", "右", "左下", "下", "右下"
   ```
 
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
-
 [:arrow_right: スクリプトの説明はこちら．](#ディザ斜めクリッピングσ)
 
 
@@ -702,16 +662,6 @@ However, usage documentation for this script in languages other than Japanese is
   "線形補間", "エルミート補間"
   ```
 
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
-  ```
-
 ### ディザ斜めワイプσ の `PI`
 
 ```lua
@@ -735,16 +685,6 @@ However, usage documentation for this script in languages other than Japanese is
 
   ```lua
   "線形補間", "エルミート補間"
-  ```
-
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
   ```
 
 ### ディザシーンチェンジσ の `PI`
@@ -772,16 +712,6 @@ However, usage documentation for this script in languages other than Japanese is
 
   ```lua
   "線形補間", "エルミート補間"
-  ```
-
-- `pattern` に指定できる string は以下の通りです:
-
-  ```lua
-  "Flat",
-  "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
-  "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
   ```
 
 ##  改版履歴
