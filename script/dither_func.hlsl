@@ -24,6 +24,34 @@ float ign(float2 v)
     float3 magic = float3(0.06711056, 0.00583715, 52.9829189);
     return frac(magic.z * frac(dot(v, magic.xy)));
 }
+float perlin(float2 p, uint2 seed)
+{
+	static const float tau = 8 * atan(1), sqrt2 = sqrt(2);
+	const float2 P = floor(p / 2),
+		d = p / 2 - P, t = d * d * (3 - 2 * d);
+
+	const float
+		a00 = tau * ibuki(float4(P + (float2(0, 0) + (1 << 16)), seed)),
+		a10 = tau * ibuki(float4(P + (float2(1, 0) + (1 << 16)), seed)),
+		a01 = tau * ibuki(float4(P + (float2(0, 1) + (1 << 16)), seed)),
+		a11 = tau * ibuki(float4(P + (float2(1, 1) + (1 << 16)), seed));
+
+	float2 g00, g10, g01, g11;
+	sincos(a00, g00.y, g00.x);
+	sincos(a10, g10.y, g10.x);
+	sincos(a01, g01.y, g01.x);
+	sincos(a11, g11.y, g11.x);
+
+	const float2 nx = lerp(
+		float2(dot(g00, d - float2(0, 0)), dot(g01, d - float2(0, 1))),
+		float2(dot(g10, d - float2(1, 0)), dot(g11, d - float2(1, 1))),
+		t.x);
+	const float n = lerp(nx.x, nx.y, t.y);
+
+	float T = n / sqrt2 + 0.5, S = 1 - T;
+	T = T * T * T * T * T * (1 + 5 * S * (1 + 3 * S + 7 * S * S + 14 * S * S * S));
+	return T;
+}
 float halftone(float2 p)
 {
 	static const float pi = 4 * atan(1), a = pi / 4;
@@ -101,34 +129,6 @@ float mesh_hexagon(float2 p)
 	if (u.x < u.y) u = u.yx;
 	const float R = dot(u, float2(2, 1));
 	return 1 - R * R;
-}
-float perlin(float2 p, uint2 seed)
-{
-	static const float tau = 8 * atan(1), sqrt2 = sqrt(2);
-	const float2 P = floor(p / 2),
-		d = p / 2 - P, t = d * d * (3 - 2 * d);
-
-	const float
-		a00 = tau * ibuki(float4(P + (float2(0, 0) + (1 << 16)), seed)),
-		a10 = tau * ibuki(float4(P + (float2(1, 0) + (1 << 16)), seed)),
-		a01 = tau * ibuki(float4(P + (float2(0, 1) + (1 << 16)), seed)),
-		a11 = tau * ibuki(float4(P + (float2(1, 1) + (1 << 16)), seed));
-
-	float2 g00, g10, g01, g11;
-	sincos(a00, g00.y, g00.x);
-	sincos(a10, g10.y, g10.x);
-	sincos(a01, g01.y, g01.x);
-	sincos(a11, g11.y, g11.x);
-
-	const float2 nx = lerp(
-		float2(dot(g00, d - float2(0, 0)), dot(g01, d - float2(0, 1))),
-		float2(dot(g10, d - float2(1, 0)), dot(g11, d - float2(1, 1))),
-		t.x);
-	const float n = lerp(nx.x, nx.y, t.y);
-
-	float T = n / sqrt2 + 0.5, S = 1 - T;
-	T = T * T * T * T * T * (1 + 5 * S * (1 + 3 * S + 7 * S * S + 14 * S * S * S));
-	return T;
 }
 float dither_func(float2 pos, uint2 seed, uint pattern)
 {

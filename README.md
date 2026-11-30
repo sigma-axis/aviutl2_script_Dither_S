@@ -47,7 +47,7 @@
 
   http://spring-fragrance.mints.ne.jp/aviutl
 
-  - `2.1.19a` で動作確認済み．
+  - `2.1.20` で動作確認済み．
 
 ## 導入方法
 
@@ -127,6 +127,12 @@ However, usage documentation for this script in languages other than Japanese is
   度数単位で指定して，[「回転」](#ドットサイズ--x--y--回転)に加算されます．
 
   最小値は -3600, 最大値は 3600, 初期値は 0.
+
+- **反転**
+
+  パターンの白黒を反転します．[「反転」](#反転-1)と重複した場合，通常のパターンに戻ります．
+
+  初期値は OFF.
 
 ##  透明度ディザσ
 
@@ -424,7 +430,11 @@ However, usage documentation for this script in languages other than Japanese is
 | `Halftone` | ![Halftone でのディザリング](https://github.com/user-attachments/assets/31468a32-bddb-41b9-83fb-fa0b5b4263e8) |
 | `Halftone Honeycomb` | ![Halftone Honeycomb でのディザリング](https://github.com/user-attachments/assets/e2c475d4-2b2b-4923-bb83-2b2136a90dcb) |
 | `Halftone Square` | ![Halftone Square でのディザリング](https://github.com/user-attachments/assets/19fe9190-e54f-4039-9e93-c6d07dea63b1) |
+| `Halftone Triangle` | ![Halftone Triangle でのディザリング]() |
 | `Stripe` | ![Stripe でのディザリング](https://github.com/user-attachments/assets/f6bebb0c-d0d1-43e8-b4f1-43748c26589e) |
+| `Mesh` | ![Mesh でのディザリング]() |
+| `Mesh Triangle` | ![Mesh Triangle でのディザリング]() |
+| `Mesh Hexagon` | ![Mesh Hexagon でのディザリング]() |
 
 - `Flat` はディザリングをせず，パターンなしでの通常の2値化適用です．
 
@@ -478,6 +488,12 @@ However, usage documentation for this script in languages other than Japanese is
 
 最小値は -65536, 最大値は 65535, 初期値は 10000.
 
+### 反転
+
+パターンの白黒を反転します．`Halftone` や `Mesh` など白黒が非対称なパターンで効果的です．
+
+初期値は OFF.
+
 ## `PI` について
 
 各種スクリプトにある設定項目で，パラメタインジェクション (parameter injection) です．初期値は空欄．テーブル型の中身として解釈され，各種パラメタの代替値として使用されます．また，任意のスクリプトコードを実行する記述領域にもなります．
@@ -490,8 +506,8 @@ However, usage documentation for this script in languages other than Japanese is
   "Flat",
   "Checker", "Bayer 2x2", "Bayer 4x4", "Bayer 256x256",
   "IGN", "White Noise", "Perlin Noise",
-  "Halftone", "Halftone Honeycomb", "Halftone Square",
-  "Stripe"
+  "Halftone", "Halftone Honeycomb", "Halftone Square", "Halftone Triangle",
+  "Stripe", "Mesh", "Mesh Triangle", "Mesh Hexagon",
   ```
 
 ### ディザ減色σ の `PI`
@@ -508,21 +524,25 @@ However, usage documentation for this script in languages other than Japanese is
   X = num, Y = num,      -- number 型で "X" や "Y" の項目を上書き，または nil.
   angle = num,           -- number 型で "回転" の項目を上書き，または nil.
   dither_seed = num,     -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,  -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   comp1_intensity = num, -- number 型で "comp1::ディザ強さ" の項目を上書き，または nil.
   comp1_scale = num,     -- number 型で "comp1::ドットサイズ" の項目を上書き，または nil.
   comp1_X = num,         -- number 型で "comp1::X" の項目を上書き，または nil.
   comp1_Y = num,         -- number 型で "comp1::Y" の項目を上書き，または nil.
   comp1_angle = num,     -- number 型で "comp1::回転" の項目を上書き，または nil.
+  comp1_invert = bool,   -- boolean 型で "comp1::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   comp2_intensity = num, -- number 型で "comp2::ディザ強さ" の項目を上書き，または nil.
   comp2_scale = num,     -- number 型で "comp2::ドットサイズ" の項目を上書き，または nil.
   comp2_X = num,         -- number 型で "comp2::X" の項目を上書き，または nil.
   comp2_Y = num,         -- number 型で "comp2::Y" の項目を上書き，または nil.
   comp2_angle = num,     -- number 型で "comp2::回転" の項目を上書き，または nil.
+  comp2_invert = bool,   -- boolean 型で "comp2::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
   comp3_intensity = num, -- number 型で "comp3::ディザ強さ" の項目を上書き，または nil.
   comp3_scale = num,     -- number 型で "comp3::ドットサイズ" の項目を上書き，または nil.
   comp3_X = num,         -- number 型で "comp3::X" の項目を上書き，または nil.
   comp3_Y = num,         -- number 型で "comp3::Y" の項目を上書き，または nil.
   comp3_angle = num,     -- number 型で "comp3::回転" の項目を上書き，または nil.
+  comp3_invert = bool,   -- boolean 型で "comp3::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -538,13 +558,14 @@ However, usage documentation for this script in languages other than Japanese is
 
 ```lua
 {
-  steps = num,       -- number 型で "諧調数" の項目を上書き，または nil.
-  pattern = str,     -- string 型で "パターン" の項目を上書き，または nil.
-  intensity = num,   -- number 型で "ディザ強さ" の項目を上書き，または nil.
-  scale = num,       -- number 型で "ドットサイズ" の項目を上書き，または nil.
-  X = num, Y = num,  -- number 型で "X" や "Y" の項目を上書き，または nil.
-  angle = num,       -- number 型で "回転" の項目を上書き，または nil.
-  dither_seed = num, -- number 型で "ノイズシード" の項目を上書き，または nil.
+  steps = num,          -- number 型で "諧調数" の項目を上書き，または nil.
+  pattern = str,        -- string 型で "パターン" の項目を上書き，または nil.
+  intensity = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
+  scale = num,          -- number 型で "ドットサイズ" の項目を上書き，または nil.
+  X = num, Y = num,     -- number 型で "X" や "Y" の項目を上書き，または nil.
+  angle = num,          -- number 型で "回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -564,6 +585,7 @@ However, usage documentation for this script in languages other than Japanese is
   X = num, Y = num,       -- number 型で "X" や "Y" の項目を上書き，または nil.
   angle = num,            -- number 型で "回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -589,13 +611,14 @@ However, usage documentation for this script in languages other than Japanese is
 
 ```lua
 {
-  alpha = num,       -- number 型で "透明度" の項目を上書き，または nil.
-  pattern = str,     -- string 型で "パターン" の項目を上書き，または nil.
-  intensity = num,   -- number 型で "ディザ強さ" の項目を上書き，または nil.
-  scale = num,       -- number 型で "ドットサイズ" の項目を上書き，または nil.
-  X = num, Y = num,  -- number 型で "X" や "Y" の項目を上書き，または nil.
-  angle = num,       -- number 型で "回転" の項目を上書き，または nil.
-  dither_seed = num, -- number 型で "ノイズシード" の項目を上書き，または nil.
+  alpha = num,          -- number 型で "透明度" の項目を上書き，または nil.
+  pattern = str,        -- string 型で "パターン" の項目を上書き，または nil.
+  intensity = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
+  scale = num,          -- number 型で "ドットサイズ" の項目を上書き，または nil.
+  X = num, Y = num,     -- number 型で "X" や "Y" の項目を上書き，または nil.
+  angle = num,          -- number 型で "回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -619,6 +642,7 @@ However, usage documentation for this script in languages other than Japanese is
   X = num, Y = num,       -- number 型で "X" や "Y" の項目を上書き，または nil.
   angle = num,            -- number 型で "回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -653,6 +677,7 @@ However, usage documentation for this script in languages other than Japanese is
   X = num, Y = num,       -- number 型で "X" や "Y" の項目を上書き，または nil.
   angle = num,            -- number 型で "回転" の項目を上書き，または nil.
   dither_seed = num,      -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool,   -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -666,18 +691,19 @@ However, usage documentation for this script in languages other than Japanese is
 
 ```lua
 {
-  progress = num,      -- number 型で "進捗" の項目を上書き，または nil.
-  invert = bool,       -- boolean 型で "反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
-  steps = num,         -- number 型で "諧調数" の項目を上書き，または nil.
-  grad_angle = num,    -- number 型で "角度" の項目を上書き，または nil.
-  grad_blur = num,     -- number 型で "ぼかし" の項目を上書き，または nil.
-  grad_interpol = str, -- string 型で "補間方法" の項目を上書き，または nil.
-  pattern = str,       -- string 型で "パターン" の項目を上書き，または nil.
-  intensity = num,     -- number 型で "ディザ強さ" の項目を上書き，または nil.
-  scale = num,         -- number 型で "ドットサイズ" の項目を上書き，または nil.
-  X = num, Y = num,    -- number 型で "X" や "Y" の項目を上書き，または nil.
-  angle = num,         -- number 型で "回転" の項目を上書き，または nil.
-  dither_seed = num,   -- number 型で "ノイズシード" の項目を上書き，または nil.
+  progress = num,       -- number 型で "進捗" の項目を上書き，または nil.
+  invert = bool,        -- boolean 型で "反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
+  steps = num,          -- number 型で "諧調数" の項目を上書き，または nil.
+  grad_angle = num,     -- number 型で "角度" の項目を上書き，または nil.
+  grad_blur = num,      -- number 型で "ぼかし" の項目を上書き，または nil.
+  grad_interpol = str,  -- string 型で "補間方法" の項目を上書き，または nil.
+  pattern = str,        -- string 型で "パターン" の項目を上書き，または nil.
+  intensity = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
+  scale = num,          -- number 型で "ドットサイズ" の項目を上書き，または nil.
+  X = num, Y = num,     -- number 型で "X" や "Y" の項目を上書き，または nil.
+  angle = num,          -- number 型で "回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -691,20 +717,21 @@ However, usage documentation for this script in languages other than Japanese is
 
 ```lua
 {
-  progress = num,      -- number 型で "進捗" の項目を上書き，または nil.
-  invert = bool,       -- boolean 型で "反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
-  steps = num,         -- number 型で "諧調数" の項目を上書き，または nil.
-  file_path = str,     -- string 型で "ワイプ画像" の項目を上書き，または nil.
-  fix_aspect = bool,   -- boolean 型で "縦横比固定" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
-  grad_angle = num,    -- number 型で "角度" の項目を上書き，または nil.
-  grad_blur = num,     -- number 型で "ぼかし" の項目を上書き，または nil.
-  grad_interpol = str, -- string 型で "補間方法" の項目を上書き，または nil.
-  pattern = str,       -- string 型で "パターン" の項目を上書き，または nil.
-  intensity = num,     -- number 型で "ディザ強さ" の項目を上書き，または nil.
-  scale = num,         -- number 型で "ドットサイズ" の項目を上書き，または nil.
-  X = num, Y = num,    -- number 型で "X" や "Y" の項目を上書き，または nil.
-  angle = num,         -- number 型で "回転" の項目を上書き，または nil.
-  dither_seed = num,   -- number 型で "ノイズシード" の項目を上書き，または nil.
+  progress = num,       -- number 型で "進捗" の項目を上書き，または nil.
+  invert = bool,        -- boolean 型で "反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
+  steps = num,          -- number 型で "諧調数" の項目を上書き，または nil.
+  file_path = str,      -- string 型で "ワイプ画像" の項目を上書き，または nil.
+  fix_aspect = bool,    -- boolean 型で "縦横比固定" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
+  grad_angle = num,     -- number 型で "角度" の項目を上書き，または nil.
+  grad_blur = num,      -- number 型で "ぼかし" の項目を上書き，または nil.
+  grad_interpol = str,  -- string 型で "補間方法" の項目を上書き，または nil.
+  pattern = str,        -- string 型で "パターン" の項目を上書き，または nil.
+  intensity = num,      -- number 型で "ディザ強さ" の項目を上書き，または nil.
+  scale = num,          -- number 型で "ドットサイズ" の項目を上書き，または nil.
+  X = num, Y = num,     -- number 型で "X" や "Y" の項目を上書き，または nil.
+  angle = num,          -- number 型で "回転" の項目を上書き，または nil.
+  dither_seed = num,    -- number 型で "ノイズシード" の項目を上書き，または nil.
+  dither_invert = bool, -- boolean 型で "dither::反転" の項目を上書き，または nil. 0 を false, 0 以外を true として number 型も可能．
 }
 ```
 
@@ -713,6 +740,13 @@ However, usage documentation for this script in languages other than Japanese is
   ```lua
   "線形補間", "エルミート補間"
   ```
+
+##  次の改版予定
+
+- **v1.10** (2026-??-??)
+
+  - ディザリングのパターンに `Halftone Triangle`, `Mesh`, `Mesh Triangle`, `Mesh Hexagon` を追加．
+  - ディザリングのパターンを白黒反転させる設定項目「反転」を追加．
 
 ##  改版履歴
 
