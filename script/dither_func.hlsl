@@ -56,9 +56,51 @@ float halftone_square(float2 p)
 	if (R < 1) return a * R * R;
 	else return 1 - (1 - a) * (2 - R) * (2 - R);
 }
+float halftone_triangle(float2 p)
+{
+	static const float pi = 4 * atan(1);
+	static const float2x2
+		mat1 = float2x2(1, -1 / sqrt(3), 0, 2 / sqrt(3));
+	float2 u = mul(mat1, p); float v = 1;
+	u = frac(u / 4 - 1.0 / 3);
+	if (dot(u, 1) > 1) { u = 1 - u; v = 0; }
+	const float R = 1 - 3 * min(min(u.x, u.y), 1 - dot(u, 1));
+	return abs(v - R * R / 2);
+}
 float stripe(float2 p)
 {
 	return abs(2 * frac(p.y / 2 - 0.5) - 1);
+}
+float mesh(float2 p)
+{
+	const float2 u = frac(p / 4) - 0.5;
+	const float R = 2 * min(abs(dot(u, 1)), abs(dot(u, float2(1, -1))));
+	return 1 - (1 - R) * (1 - R);
+}
+float mesh_triangle(float2 p)
+{
+	static const float pi = 4 * atan(1);
+	static const float2x2
+		mat1 = float2x2(1, -1 / sqrt(3), 0, 2 / sqrt(3));
+	float2 u = mul(mat1, p);
+	u = frac(u / 4);
+	if (dot(u, 1) > 1) u = 1 - u;
+	const float R = 1 - 3 * min(min(u.x, u.y), 1 - dot(u, 1));
+	return 1 - R * R;
+}
+float mesh_hexagon(float2 p)
+{
+	static const float pi = 4 * atan(1);
+	static const float2x2
+		mat1 = float2x2(1, -1 / sqrt(3), 0, 2 / sqrt(3));
+	float2 u = mul(mat1, p);
+	u = frac(u / 4 + 1.0 / 3);
+	if (dot(u, 1) > 1) u = 1 - u;
+	if (dot(u, float2(2, 1)) > 1) u.x = 1 - dot(u, 1);
+	if (dot(u, float2(1, 2)) > 1) u.y = 1 - dot(u, 1);
+	if (u.x < u.y) u = u.yx;
+	const float R = dot(u, float2(2, 1));
+	return 1 - R * R;
 }
 float perlin(float2 p, uint2 seed)
 {
@@ -115,7 +157,15 @@ float dither_func(float2 pos, uint2 seed, uint pattern)
 		return halftone_honeycomb(pos);
 	case 10: // halftone square
 		return halftone_square(pos);
-	case 11: // stripe
+	case 11: // halftone triangle
+		return halftone_triangle(pos);
+	case 12: // stripe
 		return stripe(pos);
+	case 13: // mesh
+		return mesh(pos);
+	case 14: // mesh triangle
+		return mesh_triangle(pos);
+	case 15: // mesh hexagon
+		return mesh_hexagon(pos);
 	}
 }
