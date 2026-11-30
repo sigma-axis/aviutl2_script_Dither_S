@@ -38,8 +38,9 @@ local PI_choose_pattern do
 	const name2num = {
 		["Flat"] = 0,
 		["Checker"] = 1, ["Bayer 2x2"] = 2, ["Bayer 4x4"] = 3, ["Bayer 256x256"] = 4,
-		["IGN"] = 5, ["White Noise"] = 6,
-		["Halftone"] = 7, ["Halftone Honeycomb"] = 8, ["Halftone Square"] = 9, ["Stripe"] = 10,
+		["IGN"] = 5, ["White Noise"] = 6, ["Perlin Noise"] = 7,
+		["Halftone"] = 8, ["Halftone Honeycomb"] = 9, ["Halftone Square"] = 10, ["Halftone Triangle"] = 11,
+		["Stripe"] = 12, ["Mesh"] = 13, ["Mesh Triangle"] = 14, ["Mesh Hexagon"] = 15,
 	};
 	---@alias dither_pattern # ディザリングの「パターン」．
 	---| 0 # Flat
@@ -53,17 +54,21 @@ local PI_choose_pattern do
 	---| 8 # Halftone
 	---| 9 # Halftone Honeycomb
 	---| 10 # Halftone Square
-	---| 11 # Stripe
+	---| 11 # Halftone Triangle
+	---| 12 # Stripe
+	---| 13 # Mesh
+	---| 14 # Mesh Triangle
+	---| 15 # Mesh Hexagon
 
 	---PI で「パターン」指定を適用する．
 	---このパラメタは次の形式で指定されているものとする:
 	---
-	---`--select@pattern:パターン=3,Flat=0,Checker=1,Bayer 2x2=2,Bayer 4x4=3,Bayer 256x256=4,IGN=5,White Noise=6,Perlin Noise=7,Halftone=8,Halftone Honeycomb=9,Halftone Square=10,Stripe=11`
+	---`--select@pattern:パターン=3,Flat=0,Checker=1,Bayer 2x2=2,Bayer 4x4=3,Bayer 256x256=4,IGN=5,White Noise=6,Perlin Noise=7,Halftone=8,Halftone Honeycomb=9,Halftone Square=10,Halftone Triangle=11,Stripe=12,Mesh=13,Mesh Triangle=14,Mesh Hexagon=15`
 	---@param pi_value any PI に渡ってきた値．
 	---@param gui_value dither_pattern # 実際にスクリプトのパラメタとして渡ってきた値．
 	---@return dither_pattern
 	function PI_choose_pattern(pi_value, gui_value)
-		return math.min(math.max(math.floor(0.5 + (name2num[pi_value] ?? gui_value)), 0), 11);
+		return math.min(math.max(math.floor(0.5 + (name2num[pi_value] ?? gui_value)), 0), 15);
 	end
 end
 

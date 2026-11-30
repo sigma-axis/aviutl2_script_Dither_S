@@ -20,7 +20,11 @@ local steps = 2
 ---Halftone = 8
 ---Halftone Honeycomb = 9
 ---Halftone Square = 10
----Stripe = 11
+---Halftone Triangle = 11
+---Stripe = 12
+---Mesh = 13
+---Mesh Triangle = 14
+---Mesh Hexagon = 15
 local pattern = 3
 
 ---$track:ディザ強さ, min = 0, max = 100, step = 0.01
@@ -63,6 +67,14 @@ local dither_seed = 10000
 --hide@dither_seed:pattern==9
 --hide@dither_seed:pattern==10
 --hide@dither_seed:pattern==11
+--hide@dither_seed:pattern==12
+--hide@dither_seed:pattern==13
+--hide@dither_seed:pattern==14
+--hide@dither_seed:pattern==15
+---$checksection:dither::反転
+local dither_invert = false
+
+--hide@dither_invert:pattern==0
 --group:その他,false
 ---$nolang: name
 ---$tips:PI = {
@@ -73,6 +85,7 @@ local dither_seed = 10000
 ---     :  X, Y: number?,
 ---     :  angle: number?,
 ---     :  dither_seed: number?,
+---     :  dither_invert: boolean|number|nil,
 ---     :}
 ---$value:PI
 local PI = {}
@@ -97,6 +110,7 @@ X = tonumber(PI.X) ?? X;
 Y = tonumber(PI.Y) ?? Y;
 angle = tonumber(PI.angle) ?? angle;
 dither_seed = tonumber(PI.dither_seed) ?? dither_seed;
+dither_invert = dither_s.PI.as_bool(PI.dither_invert, dither_invert);
 
 -- normalize parameters.
 steps = math.min(math.max(math.floor(0.5 + steps), 2), 2 ^ 12);
@@ -123,6 +137,7 @@ obj.pixelshader("gen_pat@ディザマスクσ@Dither_S", cache_pat, nil, {
 	0, 1; 0, 0;
 	c, -s, 0, 0,
 	s, c; X, Y;
+	0, 0, 0, dither_invert ? 1 : 0;
 	pattern; dither_seed;
 });
 

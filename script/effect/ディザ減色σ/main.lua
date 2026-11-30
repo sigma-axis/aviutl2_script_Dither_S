@@ -36,7 +36,11 @@ local comp3_steps = 3
 ---Halftone = 8
 ---Halftone Honeycomb = 9
 ---Halftone Square = 10
----Stripe = 11
+---Halftone Triangle = 11
+---Stripe = 12
+---Mesh = 13
+---Mesh Triangle = 14
+---Mesh Hexagon = 15
 local pattern = 3
 
 ---$track:ディザ強さ, min = 0, max = 100, step = 0.01
@@ -79,6 +83,14 @@ local dither_seed = 10000
 --hide@dither_seed:pattern==9
 --hide@dither_seed:pattern==10
 --hide@dither_seed:pattern==11
+--hide@dither_seed:pattern==12
+--hide@dither_seed:pattern==13
+--hide@dither_seed:pattern==14
+--hide@dither_seed:pattern==15
+---$checksection:dither::反転
+local dither_invert = false
+
+--hide@dither_invert:pattern==0
 --group:成分1個別設定,false
 ---$track:comp1::ディザ強さ, min = 0, max = 100, step = 0.01
 local comp1_intensity = 100
@@ -106,6 +118,10 @@ local comp1_Y = 0
 local comp1_angle = 0
 
 --hide@comp1_angle:pattern==0
+---$checksection:comp1::反転
+local comp1_invert = false
+
+--hide@comp1_invert:pattern==0
 --group:成分2個別設定,false
 ---$track:comp2::ディザ強さ, min = 0, max = 100, step = 0.01
 local comp2_intensity = 100
@@ -133,6 +149,10 @@ local comp2_Y = 0
 local comp2_angle = 0
 
 --hide@comp2_angle:pattern==0
+---$checksection:comp2::反転
+local comp2_invert = false
+
+--hide@comp2_invert:pattern==0
 --group:成分3個別設定,false
 ---$track:comp3::ディザ強さ, min = 0, max = 100, step = 0.01
 local comp3_intensity = 100
@@ -160,6 +180,10 @@ local comp3_Y = 0
 local comp3_angle = 0
 
 --hide@comp3_angle:pattern==0
+---$checksection:comp3::反転
+local comp3_invert = false
+
+--hide@comp3_invert:pattern==0
 --group:その他,false
 ---$nolang: name
 ---$tips:PI = {
@@ -173,21 +197,25 @@ local comp3_angle = 0
 ---     :  X, Y: number?,
 ---     :  angle: number?,
 ---     :  dither_seed: number?,
+---     :  dither_invert: boolean|number|nil,
 ---     :  comp1_intensity: number?,
 ---     :  comp1_scale: number?,
 ---     :  comp1_X: number?,
 ---     :  comp1_Y: number?,
 ---     :  comp1_angle: number?,
+---     :  comp1_invert: boolean|number|nil,
 ---     :  comp2_intensity: number?,
 ---     :  comp2_scale: number?,
 ---     :  comp2_X: number?,
 ---     :  comp2_Y: number?,
 ---     :  comp2_angle: number?,
+---     :  comp2_invert: boolean|number|nil,
 ---     :  comp3_intensity: number?,
 ---     :  comp3_scale: number?,
 ---     :  comp3_X: number?,
 ---     :  comp3_Y: number?,
 ---     :  comp3_angle: number?,
+---     :  comp3_invert: boolean|number|nil,
 ---     :}
 ---$value:PI
 local PI = {}
@@ -221,21 +249,25 @@ X = tonumber(PI.X) ?? X;
 Y = tonumber(PI.Y) ?? Y;
 angle = tonumber(PI.angle) ?? angle;
 dither_seed = tonumber(PI.dither_seed) ?? dither_seed;
+dither_invert = dither_s.PI.as_bool(PI.dither_invert, dither_invert);
 comp1_intensity = tonumber(PI.comp1_intensity) ?? comp1_intensity;
 comp1_scale = tonumber(PI.comp1_scale) ?? comp1_scale;
 comp1_X = tonumber(PI.comp1_X) ?? comp1_X;
 comp1_Y = tonumber(PI.comp1_Y) ?? comp1_Y;
 comp1_angle = tonumber(PI.comp1_angle) ?? comp1_angle;
+comp1_invert = dither_s.PI.as_bool(PI.comp1_invert, comp1_invert);
 comp2_intensity = tonumber(PI.comp2_intensity) ?? comp2_intensity;
 comp2_scale = tonumber(PI.comp2_scale) ?? comp2_scale;
 comp2_X = tonumber(PI.comp2_X) ?? comp2_X;
 comp2_Y = tonumber(PI.comp2_Y) ?? comp2_Y;
 comp2_angle = tonumber(PI.comp2_angle) ?? comp2_angle;
+comp2_invert = dither_s.PI.as_bool(PI.comp2_invert, comp2_invert);
 comp3_intensity = tonumber(PI.comp3_intensity) ?? comp3_intensity;
 comp3_scale = tonumber(PI.comp3_scale) ?? comp3_scale;
 comp3_X = tonumber(PI.comp3_X) ?? comp3_X;
 comp3_Y = tonumber(PI.comp3_Y) ?? comp3_Y;
 comp3_angle = tonumber(PI.comp3_angle) ?? comp3_angle;
+comp3_invert = dither_s.PI.as_bool(PI.comp3_invert, comp3_invert);
 
 -- normalize parameters.
 space = math.min(math.max(math.floor(0.5 + space), 0), 3);
@@ -281,6 +313,9 @@ obj.pixelshader("gen_pat@ディザマスクσ@Dither_S", cache_pat, nil, {
 	s3, c3; comp3_X, comp3_Y;
 	1, 0, 0, 0,
 	0, 1; 0, 0;
+	(dither_invert ~= comp1_invert) ? 1 : 0,
+	(dither_invert ~= comp2_invert) ? 1 : 0,
+	(dither_invert ~= comp3_invert) ? 1 : 0, 0;
 	pattern; dither_seed;
 });
 
